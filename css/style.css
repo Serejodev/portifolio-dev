@@ -1,0 +1,452 @@
+:root {
+
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --surface-alt: #1a1a1a;
+    --accent: #8A2BE2;
+    --accent-light: #b980f0;
+    --text: #f5f5f5;
+    --muted: #9a9a9a;
+
+    --font-display: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', Arial, Helvetica, sans-serif;
+
+}
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+
+}
+
+/* ---------- header ---------- */
+
+header {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: rgba(13, 13, 13, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--surface-alt);
+
+}
+
+header h1 {
+
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--accent-light);
+
+}
+
+nav a {
+
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    transition: color .3s;
+
+}
+
+nav a:hover,
+nav a.ativo {
+
+    color: var(--accent);
+
+}
+
+/* ---------- sections ---------- */
+
+section {
+
+    min-height: 100vh;
+    padding: 140px 10% 100px;
+
+}
+
+.eyebrow {
+
+    display: block;
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 12px;
+
+}
+
+h2 {
+
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text);
+
+}
+
+p {
+
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 16px;
+
+}
+
+/* ---------- botoes ---------- */
+
+.botoes {
+
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+
+}
+
+.botao {
+
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background .3s, transform .2s;
+
+}
+
+.botao:hover {
+
+    background: #6b1fc2;
+    transform: translateY(-2px);
+
+}
+
+.botao-outline {
+
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent-light);
+
+}
+
+.botao-outline:hover {
+
+    background: var(--accent);
+    color: white;
+
+}
+
+.botao-sm {
+
+    padding: 10px 22px;
+    font-size: 14px;
+    margin-top: 16px;
+
+}
+
+/* ---------- inicio / terminal ---------- */
+
+#inicio {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+
+}
+
+#inicio .texto {
+
+    flex: 1;
+    min-width: 280px;
+
+}
+
+.terminal {
+
+    flex: 1;
+    min-width: 300px;
+    max-width: 480px;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(138, 43, 226, 0.25);
+    border: 1px solid var(--surface-alt);
+
+}
+
+.terminal-bar {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-alt);
+
+}
+
+.dot {
+
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-title {
+
+    margin-left: 10px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    color: var(--muted);
+
+}
+
+.terminal-body {
+
+    padding: 24px 20px;
+    font-family: var(--font-display);
+    font-size: 14px;
+
+}
+
+.terminal-body p {
+
+    color: var(--text);
+    margin-bottom: 8px;
+    white-space: pre;
+
+}
+
+.indent { padding-left: 24px; }
+.indent-2 { padding-left: 48px; }
+
+.tok-key { color: #ff79c6; }
+.tok-class { color: #8be9fd; }
+.tok-fn { color: #50fa7b; }
+.tok-str { color: #f1fa8c; }
+.tok-bool { color: #bd93f9; }
+
+.cursor {
+
+    color: var(--accent-light);
+    animation: blink 1s step-start infinite;
+
+}
+
+@keyframes blink {
+
+    50% { opacity: 0; }
+
+}
+
+/* ---------- cards ---------- */
+
+.cards {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+
+}
+
+.card {
+
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--surface-alt);
+    transition: border-color .3s, transform .3s;
+
+}
+
+.card:hover {
+
+    border-color: var(--accent);
+    transform: translateY(-8px);
+
+}
+
+.card h3 {
+
+    font-family: var(--font-display);
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: var(--accent-light);
+
+}
+
+.card p {
+
+    font-size: 14px;
+    margin-bottom: 0;
+
+}
+
+.card .nota {
+
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+
+}
+
+/* ---------- contato ---------- */
+
+.lista-contato {
+
+    list-style: none;
+    margin: 24px 0 8px;
+
+}
+
+.lista-contato li {
+
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--surface-alt);
+
+}
+
+.lista-contato .label {
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 90px;
+
+}
+
+.lista-contato a {
+
+    color: var(--text);
+    text-decoration: none;
+
+}
+
+.lista-contato a:hover {
+
+    color: var(--accent-light);
+
+}
+
+/* ---------- app ---------- */
+
+#app {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+
+}
+
+#app img {
+
+    width: 100%;
+    max-width: 560px;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+
+}
+
+/* ---------- footer ---------- */
+
+footer {
+
+    text-align: center;
+    padding: 40px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 900px) {
+
+    header {
+
+        flex-direction: column;
+        padding: 16px 6%;
+
+    }
+
+    nav {
+
+        margin-top: 12px;
+
+    }
+
+    nav a {
+
+        margin: 0 10px;
+
+    }
+
+    section {
+
+        padding: 160px 6% 80px;
+
+    }
+
+    #inicio,
+    #app {
+
+        flex-direction: column-reverse;
+        text-align: center;
+
+    }
+
+    #inicio .texto {
+
+        text-align: left;
+
+    }
+
+    .terminal {
+
+        max-width: 100%;
+
+    }
+
+}
